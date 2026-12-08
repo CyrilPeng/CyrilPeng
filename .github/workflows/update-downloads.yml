@@ -1,0 +1,137 @@
+name: Update Downloads Badge
+
+on:
+  schedule:
+    # 每天 02:17 (UTC+8) 刷新一次
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-downloads
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Collect release download counts
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOS: >-
+            venera-next
+            FlowScroll
+            KokoroMemo
+            Novel-Auto-Generator
+            Game-Save-Manager
+            SillyTavern-Workshop
+            obsidian-novel-count
+            astrbot_plugin_universal_tts
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import urllib.error
+          import urllib.request
+
+          owner = os.environ["OWNER"]
+          repos = os.environ["REPOS"].split()
+          token = os.environ.get("GH_TOKEN", "")
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "profile-downloads-badge",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          def get(url):
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          counts = {}
+          for name in repos:
+              total = 0
+              page = 1
+              try:
+                  while True:
+                      url = (
+                          f"https://api.github.com/repos/{owner}/{name}"
+                          f"/releases?per_page=100&page={page}"
+                      )
+                      batch = get(url)
+                      if not batch:
+                          break
+                      for release in batch:
+                          for asset in release.get("assets", []):
+                              total += int(asset.get("download_count", 0))
+                      page += 1
+              except urllib.error.HTTPError as error:
+                  print(f"::warning::skip {name}: HTTP {error.code}")
+                  continue
+              counts[name] = total
+              print(f"{name}: {total}")
+
+          total = sum(counts.values())
+          if total >= 10000:
+              message = f"{total / 10000:.1f}万+"
+          else:
+              message = f"{total}+"
+
+          payload = {
+              "schemaVersion": 1,
+              "label": "发行版下载",
+              "message": message,
+              "color": "brightgreen",
+              "namedLogo": "github",
+              "logoColor": "white",
+              "cacheSeconds": 3600,
+          }
+
+          target = pathlib.Path("data/downloads.json")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          detail = pathlib.Path("data/downloads-detail.json")
+          detail.write_text(
+              json.dumps(
+                  {
+                      "total": total,
+                      "repos": dict(
+                          sorted(counts.items(), key=lambda item: -item[1])
+                      ),
+                  },
+                  ensure_ascii=False,
+                  indent=2,
+              )
+              + "\n",
+              encoding="utf-8",
+          )
+
+          print(f"total: {total} -> {message}")
+          PY
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- data/; then
+            echo "下载量无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore(profile): 自动刷新发行版下载量统计"
+          git push
