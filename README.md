@@ -23,14 +23,6 @@
 - 风格：能跑、好用、有点酷，最好还带点不科学
 - 邮箱：[cyrilpeng0715@gmail.com](mailto:cyrilpeng0715@gmail.com)
 
-<a href="https://ifdian.net/a/cyril">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyrilPeng/CyrilPeng/main/.github/assets/afdian-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/CyrilPeng/CyrilPeng/main/.github/assets/afdian-light.svg">
-  <img src="https://raw.githubusercontent.com/CyrilPeng/CyrilPeng/main/.github/assets/afdian-light.svg" alt="爱发电 · 支持我继续折腾" width="100%">
-</picture>
-</a>
-
 ---
 
 ## <img src=".github/assets/icons/grid.svg" width="22" align="absmiddle" alt="" /> 我的项目宇宙
