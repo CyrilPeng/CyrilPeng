@@ -8,7 +8,7 @@
 
 <br/>
 
-![GitHub followers](https://img.shields.io/github/followers/CyrilPeng?style=for-the-badge&logo=github) ![Total Stars](https://img.shields.io/badge/%E7%B4%AF%E8%AE%A1%20Star-2.7k-orange?style=for-the-badge&logo=github) ![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fdownloads.json&style=for-the-badge&logo=github)
+![GitHub followers](https://img.shields.io/github/followers/CyrilPeng?style=for-the-badge&logo=github) ![Total Stars](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fstars.json&style=for-the-badge&logo=github) ![Downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fdownloads.json&style=for-the-badge&logo=github)
 
 </div>
 

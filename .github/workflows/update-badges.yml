@@ -1,4 +1,4 @@
-name: Update Downloads Badge
+name: Update profile badges
 
 on:
   schedule:
@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-downloads
+  group: update-badges
   cancel-in-progress: true
 
 jobs:
@@ -124,14 +124,100 @@ jobs:
           print(f"total: {total} -> {message}")
           PY
 
+      - name: Collect public repo star totals
+        env:
+          OWNER: ${{ github.repository_owner }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import pathlib
+          import urllib.error
+          import urllib.request
+
+          owner = os.environ["OWNER"]
+          token = os.environ.get("GH_TOKEN", "")
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "profile-stars-badge",
+          }
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          def get(url):
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          # 只统计公开仓库；fork 一般不计入个人星标，故跳过
+          stars = {}
+          page = 1
+          while True:
+              batch = get(
+                  f"https://api.github.com/users/{owner}/repos"
+                  f"?per_page=100&type=owner&page={page}"
+              )
+              if not batch:
+                  break
+              for repo in batch:
+                  if repo.get("private") or repo.get("fork"):
+                      continue
+                  count = int(repo.get("stargazers_count", 0))
+                  if count:
+                      stars[repo["name"]] = count
+              page += 1
+
+          total = sum(stars.values())
+          if total >= 1000:
+              message = f"{total / 1000:.1f}".rstrip("0").rstrip(".") + "k"
+          else:
+              message = str(total)
+
+          payload = {
+              "schemaVersion": 1,
+              "label": "累计 Star",
+              "message": message,
+              "color": "orange",
+              "namedLogo": "github",
+              "logoColor": "white",
+              "cacheSeconds": 3600,
+          }
+
+          target = pathlib.Path("data/stars.json")
+          target.write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          detail = pathlib.Path("data/stars-detail.json")
+          detail.write_text(
+              json.dumps(
+                  {
+                      "total": total,
+                      "repos": dict(sorted(stars.items(), key=lambda kv: -kv[1])),
+                  },
+                  ensure_ascii=False,
+                  indent=2,
+              )
+              + "\n",
+              encoding="utf-8",
+          )
+
+          print(f"stars total: {total} -> {message}")
+          for name, count in sorted(stars.items(), key=lambda kv: -kv[1]):
+              print(f"  {name}: {count}")
+          PY
+
       - name: Commit changes
         run: |
           if git diff --quiet -- data/; then
-            echo "下载量无变化，跳过提交"
+            echo "统计数据无变化，跳过提交"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git commit -m "chore(profile): 自动刷新发行版下载量统计"
+          git commit -m "chore(profile): 自动刷新下载量与累计 Star 统计"
           git push
