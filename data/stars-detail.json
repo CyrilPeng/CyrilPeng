@@ -1,13 +1,12 @@
 {
-  "total": 3829,
+  "total": 3845,
   "repos": {
-    "Venera-Next": 3165,
+    "Venera-Next": 3182,
     "FlowScroll": 304,
     "Novel-Auto-Generator": 205,
     "KokoroMemo": 78,
     "SillyTavern-Workshop": 69,
     "astrbot_plugin_universal_tts": 6,
-    "MemeForge": 1,
-    "qoder-account-manager": 1
+    "MemeForge": 1
   }
 }
