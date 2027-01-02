@@ -5,7 +5,7 @@
     <a href="https://github.com/CyrilPeng?tab=repositories&amp;sort=stargazers"><img alt="个人原创仓库累计 Star" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fstars.json&amp;style=for-the-badge&amp;logo=github" /></a>
     <a href="https://github.com/CyrilPeng/CyrilPeng/blob/main/data/downloads-detail.json"><img alt="部分项目发行版下载量" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fdownloads.json&amp;style=for-the-badge&amp;logo=github" /></a>
   </p>
-  <p><a href="https://github.com/KnowAndShare-Dev"><strong>知享造物局 · Know and Share</strong></a>　·　<a href="https://cyrilpeng.github.io/">个人网站</a>　·　<a href="mailto:cyrilpeng0715@gmail.com">给我写信</a></p>
+  <p><a href="https://github.com/KnowAndShare-Dev"><strong>知享造物局</strong></a> · <a href="https://cyrilpeng.github.io/">个人网站</a> · <a href="mailto:cyrilpeng0715@gmail.com">给我写信</a></p>
 </div>
 
 你好，我是 **CyrilPeng**，也叫**某不科学的高数**。我是一名独立开发者，喜欢把脑洞写成妙妙小工具。
