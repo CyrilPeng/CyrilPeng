@@ -10,24 +10,31 @@
 
 你好，我是 **CyrilPeng**，也叫**某不科学的高数**。我是一名独立开发者，喜欢把脑洞写成妙妙小工具。
 
-我做 [FlowScroll](https://github.com/CyrilPeng/FlowScroll)，是想把浏览器里按下鼠标中键就能自动滚动的手感带到别的软件里。最近做 [潮迹](https://github.com/CyrilPeng/TideTrace)，又在琢磨一件事。追一条新闻，能不能不用开十几个标签页，就把前因后果弄明白？
+做 [FlowScroll](https://github.com/CyrilPeng/FlowScroll) 的起因很简单。我习惯了在浏览器里按一下鼠标中键就能自动滚动，换到别的软件里也想这么干。
 
-我创办了 [知享造物局](https://github.com/KnowAndShare-Dev)，把这些作品放在一起。微信公众号也叫 **知享造物局**，我会在那里分享开发手记和自己用过的好东西。
+## 最近在做「潮迹」
 
-## 我在做的东西
+这回让我犯懒的是追新闻。隔了几天再看到一条消息，我常常得开十几个标签页，才能搞清楚前面发生了什么。
+
+于是我在自己创办的 [知享造物局](https://github.com/KnowAndShare-Dev) 做了 [**潮迹 · TideTrace**](https://github.com/KnowAndShare-Dev/TideTrace)。打开一件事，沿时间线读回起点，想核对细节就点开原文。我还把自己搜集免费资源的习惯做成了**福利雷达**，把领取条件、限制和截止时间放在一起。
+
+目前能跑的是离线样刊。[看看开发进度](https://github.com/KnowAndShare-Dev/TideTrace/blob/main/docs/PROGRESS.md) · [给我提个建议](https://github.com/KnowAndShare-Dev/TideTrace/issues)
+
+## 我的个人项目
 
 | 项目 | 可以拿来做什么 |
 | --- | --- |
-| [**VeneraNext**](https://github.com/CyrilPeng/Venera-Next) | 在手机和电脑上看漫画，读本地文件、连 WebDAV 书库，也能自己选源。[下载](https://github.com/CyrilPeng/Venera-Next/releases/latest) |
-| [**潮迹 · TideTrace**](https://github.com/CyrilPeng/TideTrace) | 顺着时间线读懂一件事，在福利雷达查找还能领取的资源。[原型进度](https://github.com/CyrilPeng/TideTrace#readme) |
-| [**Meme Forge**](https://github.com/CyrilPeng/MemeForge) | 用自己的生图模型做一套表情包，把喜欢的几张做成 GIF。[下载](https://github.com/CyrilPeng/MemeForge/releases/latest) |
-| [**FlowScroll**](https://github.com/CyrilPeng/FlowScroll) | 把浏览器里的中键自动滚动带到更多应用里。[下载](https://github.com/CyrilPeng/FlowScroll/releases/latest) |
+| [**Meme Forge**](https://github.com/CyrilPeng/MemeForge) | 接入自己的生图模型，给喜欢的角色做一套表情，再挑一张做成 GIF。[下载工作台](https://github.com/CyrilPeng/MemeForge/releases/latest) |
+| [**VeneraNext**](https://github.com/CyrilPeng/Venera-Next) | 在手机和电脑上看漫画，读本地文件、连 WebDAV 书库，也能自己选源。[下载阅读器](https://github.com/CyrilPeng/Venera-Next/releases/latest) |
+| [**FlowScroll**](https://github.com/CyrilPeng/FlowScroll) | 把浏览器里的中键自动滚动带到更多应用里。[下载工具](https://github.com/CyrilPeng/FlowScroll/releases/latest) |
 
 我也在折腾本地 AI 工具。[KokoroMemo](https://github.com/CyrilPeng/KokoroMemo) 给 AI 角色加上长期记忆，[Novel Auto Generator](https://github.com/CyrilPeng/Novel-Auto-Generator) 把 SillyTavern 里的创作整理成可以导出的小说。
 
 ## 我的工具箱
 
 跨平台客户端常用 **Flutter / Dart**，写自动化工具和 AI 工作流用 **Python**，做网页和插件用 **TypeScript**。构建和发布交给 **GitHub Actions**。
+
+微信公众号也叫 **知享造物局**。我会在那里写开发手记，分享自己用过的好东西。
 
 > 我喜欢做那些「好像没人认真做，但做出来会很爽」的东西。
 
