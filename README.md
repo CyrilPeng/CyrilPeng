@@ -1,5 +1,10 @@
 <div align="center">
   <img width="100%" src=".github/assets/cyrilpeng.svg" alt="CyrilPeng · 某不科学的高数" />
+  <p>
+    <a href="https://github.com/CyrilPeng?tab=followers"><img alt="GitHub 关注者" src="https://img.shields.io/github/followers/CyrilPeng?style=for-the-badge&amp;logo=github" /></a>
+    <a href="https://github.com/CyrilPeng?tab=repositories&amp;sort=stargazers"><img alt="个人原创仓库累计 Star" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fstars.json&amp;style=for-the-badge&amp;logo=github" /></a>
+    <a href="https://github.com/CyrilPeng/CyrilPeng/blob/main/data/downloads-detail.json"><img alt="部分项目发行版下载量" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fdownloads.json&amp;style=for-the-badge&amp;logo=github" /></a>
+  </p>
   <p><a href="https://github.com/KnowAndShare-Dev"><strong>知享造物局 · Know and Share</strong></a>　·　<a href="https://cyrilpeng.github.io/">个人网站</a>　·　<a href="mailto:cyrilpeng0715@gmail.com">给我写信</a></p>
 </div>
 
@@ -25,12 +30,6 @@
 跨平台客户端常用 **Flutter / Dart**，写自动化工具和 AI 工作流用 **Python**，做网页和插件用 **TypeScript**。构建和发布交给 **GitHub Actions**。
 
 > 我喜欢做那些「好像没人认真做，但做出来会很爽」的东西。
-
-<div align="center">
-  <a href="https://github.com/CyrilPeng?tab=followers"><img alt="GitHub 关注者" src="https://img.shields.io/github/followers/CyrilPeng?style=flat&amp;logo=github&amp;label=Followers&amp;color=162244" /></a>
-  <a href="https://github.com/CyrilPeng?tab=repositories&amp;sort=stargazers"><img alt="个人原创仓库累计 Star" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fstars.json&amp;style=flat&amp;logo=github" /></a>
-  <a href="https://github.com/CyrilPeng/CyrilPeng/blob/main/data/downloads-detail.json"><img alt="部分项目发行版下载量" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FCyrilPeng%2FCyrilPeng%2Fmain%2Fdata%2Fdownloads.json&amp;style=flat&amp;logo=github" /></a>
-</div>
 
 <details>
 <summary>再看看我的 GitHub 档案</summary>
