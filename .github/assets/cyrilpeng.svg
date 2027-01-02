@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" width="1000" height="190" role="img" aria-labelledby="title">
+  <title id="title">CyrilPeng · 某不科学的高数</title>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.75" fill="#ced0cd"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="190" rx="18" fill="#fffaf1"/>
+  <rect x="502" width="498" height="190" rx="18" fill="url(#dots)"/>
+  <text x="49" y="94" font-family="Arial, sans-serif" font-size="80" letter-spacing="-2" font-weight="700" fill="#162244">CyrilPeng</text>
+  <text x="54" y="154" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="35" font-weight="600" letter-spacing="4" fill="#162244">某不科学的高数</text>
+  <g stroke="#162244" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-7 755 95)" stroke-width="4">
+      <rect x="644" y="38" width="206" height="131" rx="12" fill="#162244"/>
+      <rect x="637" y="30" width="206" height="131" rx="12" fill="#fffaf1"/>
+      <path d="M637 62H843"/>
+      <circle cx="655" cy="46" r="5" fill="#ff601c" stroke="none"/>
+      <circle cx="672" cy="46" r="5" fill="#162244" stroke="none"/>
+      <circle cx="689" cy="46" r="5" fill="#162244" stroke="none"/>
+      <path d="m680 89 23 20-23 20m40 0h38" stroke-width="10" fill="none"/>
+    </g>
+    <g transform="translate(852 65)" stroke-width="3.5">
+      <path d="M-40 23 0 0 40 23V69L0 92 -40 69Z" fill="#ff601c"/>
+      <path d="M0 46 40 23V69L0 92Z" fill="#dd410c"/>
+      <path d="M-40 23 0 0 40 23 0 46Z" fill="#ff9c57"/>
+    </g>
+    <path d="M886 39l10-16m2 28 20-5M587 118h23m-11-12v24" stroke="#ff601c" stroke-width="5"/>
+    <path d="M564 49h13m-6.5-6.5v13M921 142h14m-7-7v14" stroke-width="3"/>
+  </g>
+</svg>
